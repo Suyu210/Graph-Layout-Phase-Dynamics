@@ -1,0 +1,108 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.5.3",
+  "os": "Windows",
+  "metrics": [
+    {
+      "source": "art_expressive_renderer/r1_long_exposure_network_poster/reports/community_32_diverse_long_exposure_metadata.json",
+      "numeric_rows": 95,
+      "sha256": "109eacd9407fa893ba2ed7a7a6af46e28bdfd226463f4d982a5aaedc4bad837f"
+    },
+    {
+      "source": "art_expressive_renderer/r1_long_exposure_network_poster_audio_driven/reports/community_32_audio_audio_driven_expressive_live_metadata.json",
+      "numeric_rows": 161,
+      "sha256": "d2d3f81f15d3553081e34cf97981b293471ddb2233ca92947bd34a94371192f7"
+    },
+    {
+      "source": "art_expressive_renderer/r1_long_exposure_network_poster_audio_driven/reports/community_32_audio_audio_driven_metadata.json",
+      "numeric_rows": 161,
+      "sha256": "2a2ad4cb25cffa1c10b2f5ec2e5efef6c9a7dc975f85728c9788a4f68b1e30b7"
+    },
+    {
+      "source": "art_expressive_renderer/r1_long_exposure_network_poster_peak_aware/reports/community_32_audio_audio_driven_peak_aware_metadata.json",
+      "numeric_rows": 161,
+      "sha256": "5709941106e1bf71362baa07ee233e4c4e6f129b61b6b905a72edbd370d4fb8b"
+    },
+    {
+      "source": "art_expressive_renderer/r1_peak_aware_coherence_breath/reports/community_32_audio_audio_driven_peak_aware_coherence_breath_metadata.json",
+      "numeric_rows": 161,
+      "sha256": "a1fb2c9d0a3f57efc7b91412c2033dbdf6d708e0ed3c74ad6f33b5994cdab30f"
+    },
+    {
+      "source": "art_expressive_renderer/r1_peak_aware_soft_pulse/reports/community_32_audio_audio_driven_peak_aware_soft_pulse_metadata.json",
+      "numeric_rows": 161,
+      "sha256": "e8c210e934608d3e393ed7a1bc3927b5f101de411a4cc9a47cc0b84955e21709"
+    },
+    {
+      "source": "art_expressive_renderer/r1_peak_aware_soft_pulse_lite/reports/community_32_audio_audio_driven_peak_aware_soft_pulse_lite_metadata.json",
+      "numeric_rows": 161,
+      "sha256": "3b6d42832dd6ee3979290feac9abf7a76fb47561c9275a7a6c02a3d1663ace8e"
+    },
+    {
+      "source": "art_expressive_renderer/r2_matrix_tapestry_network_fabric/reports/community_32_diverse_matrix_tapestry_metadata.json",
+      "numeric_rows": 102,
+      "sha256": "50efb70441b929a4a931d8dbd3de2ebcc8e1d286586c9a18407501354210c3dd"
+    },
+    {
+      "source": "audio_sparse_art/external_audio/reports/external_audio_audio_sparse_art_metrics.json",
+      "numeric_rows": 16,
+      "sha256": "45433a14e0d878131406a7e7d78af9f250c0b82815dfbdc9de50baa9e8028269"
+    },
+    {
+      "source": "audio_sparse_art/r1_time_frequency_sparse_art/reports/synthetic_motif_audio_sparse_art_metrics.json",
+      "numeric_rows": 16,
+      "sha256": "94f696a3d3d91ec53b263e2b48f776d24ac01d9fd4e17df485836090c1903290"
+    },
+    {
+      "source": "phase_field_minimal/reports/community_32_diverse_phase_field_metrics.json",
+      "numeric_rows": 41,
+      "sha256": "b580652ad70b1b9eea2dae061cba3a2168ce247364845ee2630bf1aa2f090720"
+    },
+    {
+      "source": "phase_field_minimal_clean_player/reports/community_32_diverse_phase_field_metrics.json",
+      "numeric_rows": 41,
+      "sha256": "b580652ad70b1b9eea2dae061cba3a2168ce247364845ee2630bf1aa2f090720"
+    },
+    {
+      "source": "traditional_high_order/h1_stress_majorization/reports/community_32_stress_majorization_metrics.json",
+      "numeric_rows": 15,
+      "sha256": "dc42566d69cc69127b5ac8cd75814c122a34e5a905755e506fe39a361c1cd100"
+    },
+    {
+      "source": "traditional_high_order/h2_stability_suite/reports/community_32_traditional_stability_summary.json",
+      "numeric_rows": 10,
+      "sha256": "26abe63f429841750083de2da70cb69d6624ba9603bbcf08a394eb6986204b8b"
+    },
+    {
+      "source": "traditional_high_order/h3_visual_report_pack/reports/traditional_high_order_summary.json",
+      "numeric_rows": 5,
+      "sha256": "3bbb4607554164666f3ef4e39ab86b1ce563b80e7bba88a6e0c1dbb5b52b4c26"
+    },
+    {
+      "source": "traditional_minimal/reports/community_8_traditional_metrics.json",
+      "numeric_rows": 10,
+      "sha256": "d486f77f5775b58e63f65961b21a80431e8ddda38bb74d63cf5e78bb76a8da89"
+    },
+    {
+      "source": "traditional_minimal/reports/grid_9_traditional_metrics.json",
+      "numeric_rows": 10,
+      "sha256": "de8c5c1e972fa77ea9875d122b95b6af6ea3f6d8b3a24026007ff8b46350a2d8"
+    },
+    {
+      "source": "traditional_minimal/reports/hub_bridge_10_traditional_metrics.json",
+      "numeric_rows": 10,
+      "sha256": "d29d8e4a831864bffc9d6c459434830fecc3877e60fec7ab06c9aa1189e9bc45"
+    }
+  ],
+  "figures": {
+    "layout_comparison": "traditional_high_order/h3_visual_report_pack/figures/traditional_high_order_comparison_grid.svg",
+    "phase_final": "phase_field_minimal/figures/community_32_diverse_phase_field.svg",
+    "parameter_sweep": "traditional_minimal/figures/community_8_traditional_parameter_sweep.svg",
+    "initialization_sensitivity": "traditional_high_order/h2_stability_suite/figures/community_32_traditional_stability_grid.svg",
+    "stress_history": "traditional_high_order/h1_stress_majorization/figures/community_32_stress_majorization_stress_history.svg",
+    "sparse_audio": "audio_sparse_art/r1_time_frequency_sparse_art/figures/synthetic_motif_sparse_matrix.svg",
+    "long_exposure": "art_expressive_renderer/r1_long_exposure_network_poster/posters/community_32_diverse_long_exposure_network_poster.svg",
+    "coherence_poster": "art_expressive_renderer/r1_peak_aware_coherence_breath/posters/community_32_audio_audio_driven_peak_aware_coherence_breath_long_exposure_poster.svg",
+    "matrix_tapestry": "art_expressive_renderer/r2_matrix_tapestry_network_fabric/tapestries/community_32_diverse_matrix_tapestry.svg"
+  }
+}

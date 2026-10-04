@@ -1,0 +1,17 @@
+{
+  "python": "3.12.14",
+  "platform": "Windows",
+  "jobs": [
+    {
+      "job": "tests",
+      "command": [
+        "python",
+        "scripts/run_tests.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 2.037,
+      "log": "outputs/reproduction/tests.log"
+    }
+  ],
+  "group": "tests"
+}

@@ -1,0 +1,14 @@
+{
+  "coordinate_precision": "8 decimal places from exported CSV",
+  "force_energy": -3.740683615100162,
+  "gradient_max_abs_error": 1.6559886795164402e-10,
+  "one_step_solver_force_max_abs_error": 1.8041124150158794e-16,
+  "mean_force_norm": 1.0244123474324886e-08,
+  "max_force_norm": 1.2045495426843199e-08,
+  "last_update_temperature": 0.001466104733458281,
+  "phase_mean_abs_velocity": 0.024529165337725697,
+  "phase_max_abs_velocity": 0.06195731838145841,
+  "phase_potential_laplacian_error": 1.6653345369377348e-16,
+  "laplacian_second_eigenvalue": 0.19831016564922424,
+  "scope": "One deterministic graph; no global-optimality or phase-stationarity certificate."
+}

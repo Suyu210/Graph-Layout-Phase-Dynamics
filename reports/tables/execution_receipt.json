@@ -1,0 +1,152 @@
+{
+  "python": "3.12.14",
+  "platform": "Windows",
+  "jobs": [
+    {
+      "job": "tests",
+      "command": [
+        "python",
+        "scripts/run_tests.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 1.932,
+      "log": "outputs/reproduction/tests.log"
+    },
+    {
+      "job": "traditional",
+      "command": [
+        "python",
+        "scripts/run_traditional_e2e.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.521,
+      "log": "outputs/reproduction/traditional.log"
+    },
+    {
+      "job": "traditional_animation",
+      "command": [
+        "python",
+        "scripts/run_traditional_animation.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 20.812,
+      "log": "outputs/reproduction/traditional_animation.log"
+    },
+    {
+      "job": "phase",
+      "command": [
+        "python",
+        "scripts/run_phase_field_e2e.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 25.492,
+      "log": "outputs/reproduction/phase.log"
+    },
+    {
+      "job": "phase_clean",
+      "command": [
+        "python",
+        "scripts/run_phase_field_clean_player.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 25.956,
+      "log": "outputs/reproduction/phase_clean.log"
+    },
+    {
+      "job": "high_order",
+      "command": [
+        "python",
+        "scripts/run_traditional_high_order_all.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 19.183,
+      "log": "outputs/reproduction/high_order.log"
+    },
+    {
+      "job": "demo_audio",
+      "command": [
+        "python",
+        "scripts/make_demo_audio.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.238,
+      "log": "outputs/reproduction/demo_audio.log"
+    },
+    {
+      "job": "sparse_audio",
+      "command": [
+        "python",
+        "scripts/run_audio_sparse_art_e2e.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.352,
+      "log": "outputs/reproduction/sparse_audio.log"
+    },
+    {
+      "job": "external_audio",
+      "command": [
+        "python",
+        "scripts/run_audio_sparse_art_music.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.374,
+      "log": "outputs/reproduction/external_audio.log"
+    },
+    {
+      "job": "long_exposure",
+      "command": [
+        "python",
+        "scripts/run_art_long_exposure_poster.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 17.779,
+      "log": "outputs/reproduction/long_exposure.log"
+    },
+    {
+      "job": "audio_variants",
+      "command": [
+        "python",
+        "scripts/run_art_long_exposure_audio_driven.py",
+        "--mode",
+        "both"
+      ],
+      "returncode": 0,
+      "wall_seconds": 104.402,
+      "log": "outputs/reproduction/audio_variants.log"
+    },
+    {
+      "job": "tapestry",
+      "command": [
+        "python",
+        "scripts/run_art_matrix_tapestry.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 15.194,
+      "log": "outputs/reproduction/tapestry.log"
+    },
+    {
+      "job": "synchronized",
+      "command": [
+        "python",
+        "scripts/build_synchronized_visual_showcase.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.669,
+      "log": "outputs/reproduction/synchronized.log"
+    },
+    {
+      "job": "desktop_smoke",
+      "command": [
+        "python",
+        "scripts/run_desktop_app.py",
+        "--self-test",
+        "--output",
+        "outputs/reproduction/desktop_smoke_20261003_234128_762518"
+      ],
+      "returncode": 0,
+      "wall_seconds": 13.721,
+      "log": "outputs/reproduction/desktop_smoke.log"
+    }
+  ],
+  "group": "all"
+}
