@@ -74,6 +74,16 @@ python experiments/check_windows_package.py
 
 The build includes `README.txt`, `BUILD_INFO.json`, and `SHA256SUMS.txt`. The check verifies every listed hash, copies the entire application into a new system temporary directory outside the checkout, removes Python environment overrides, and runs the copied executable's traditional self-test. Its temporary copy is retained for inspection. This tests a fresh bundled executable without source imports; it does not exercise visible GUI controls or prove compatibility with another Windows machine. The three source-level application modes are checked separately by D2.
 
+## Documentation Math Check
+
+For Markdown edits, run this separate offline check from the repository root:
+
+~~~sh
+python scripts/check_markdown_math.py
+~~~
+
+It checks known source hazards and blocked commands; it does not render mathematics or contact GitHub. Follow the [GitHub math conventions](../docs/markdown_math.md) for display fences, inequalities, norms, and upright operator names. Math changes also need a browser check using GitHub's page or current rendering component. A successful Markdown API response or ordinary MathJax preview does not verify GitHub's frontend restrictions. After publication, confirm that the remote files match the checked revision. This documentation check is separate from the numerical reproduction and its recorded test counts.
+
 ## Reproduction Boundaries
 
 - The historical full-length music example is documented numerically, not rerun or redistributed.

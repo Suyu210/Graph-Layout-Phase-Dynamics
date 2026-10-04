@@ -21,6 +21,12 @@ The standalone [synchronized player](demos/synchronized.html) was opened through
 
 The 48-frame GIF preview was checked at the beginning, middle, and end. It uses the verified phase trajectory and one coordinate scale throughout. The standalone HTML embeds its synthesized WAV; an automated relocation test verifies that its audio bytes do not depend on the original input path.
 
+## GitHub Mathematics
+
+On 4 October 2026, a browser fixture running the unmodified GitHub math-renderer component, its bundled MathJax 3.2.0, and its safe extension successfully rendered **109 expressions in five documents**, with zero reported errors. A retained operatorname counterexample produced GitHub's expected blocked-macro message. The corrected README, formulation, and walkthrough file blobs were confirmed on the remote at commit `319a5b0`.
+
+The fixture adapted registration, error templates, telemetry, and final DOM sanitizer/Trusted Types helpers. It exercised the component's actual restrictions and conversion, but did not constitute a complete authenticated GitHub page or DOM security test. This is a dated regression check, separate from the 58 research and application tests above. The new documentation checker has 15 regression tests; the combined suite passes all 73 tests. The offline checker is only static lint; the Markdown API converts source to HTML without executing the frontend restrictions. Neither an API success nor an ordinary MathJax preview proves that the GitHub page renders correctly. [Math conventions and validation steps](../docs/markdown_math.md) explain the required checks and the component snapshot.
+
 ## What Remains Unverified
 
 - Visible operation of the native desktop GUI and compatibility with another Windows machine. The application pipelines and packaged self-test do not cover those interactions.
