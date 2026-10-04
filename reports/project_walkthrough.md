@@ -6,14 +6,14 @@ This walkthrough follows the project from its smallest useful example to the fin
 
 Consider a four-vertex graph with adjacency matrix
 
-$$
+```math
 A=\begin{pmatrix}
 0&1&0&0\\
 1&0&\varepsilon&0\\
 0&\varepsilon&0&1\\
 0&0&1&0
-\end{pmatrix},\qquad 0<\varepsilon\ll1.
-$$
+\end{pmatrix},\qquad 0\lt \varepsilon\ll1.
+```
 
 Vertices 1 and 2 form one strongly connected pair; 3 and 4 form another. A weak edge joins the pairs. There are three edges, not six: the two symmetric matrix entries represent the same undirected relation. All four vertices belong to one connected component.
 
@@ -31,11 +31,11 @@ A stronger edge consequently changes the balance, but its weight does not prescr
 
 The solver takes capped steps along the total force. Its cap $T_r=T_0\rho^r$ falls with iteration number. This makes large early movement and smaller later adjustments possible. It does not perform random uphill moves or Metropolis acceptance.
 
-There is a useful local calculation behind this rule. Write a step as $\Delta x_i=\eta_iF_i$, with $\eta_i=\min(1,T_r/\|F_i\|)$ for nonzero force. Where the force equals the negative gradient of the ideal potential,
+There is a useful local calculation behind this rule. Write a step as $\Delta x_i=\eta_iF_i$, with $\eta_i=\min(1,T_r/\lVert F_i\rVert)$ for nonzero force. Where the force equals the negative gradient of the ideal potential,
 
-$$
+```math
 \langle\nabla E,\Delta X\rangle_F=-\sum_i\eta_i\|F_i\|^2\leq0.
-$$
+```
 
 The direction is downhill. A finite step can still overshoot, so this calculation does not establish decreasing energy at every recorded iteration. The actual implementation also floors very small distances; the [potential derivation](../docs/02_formulation.md#3-position-state-and-forces) states that boundary.
 
@@ -47,25 +47,25 @@ The 3,200-step demonstration finishes with mean displacement about $1.03\times10
 
 Let $s_i=\sum_jA_{ij}$ and $L=\operatorname{diag}(s)-A$. Expanding the square gives
 
-$$
+```math
 y^\top Ly=\sum_{\{i,j\}\in E}A_{ij}(y_i-y_j)^2.
-$$
+```
 
 Strongly connected vertices pay a larger cost for disagreeing in the scalar state $y$. For two coordinate columns the corresponding cost is $\operatorname{tr}(X^\top LX)$. It again favors collapse unless we require a center and a scale:
 
-$$
+```math
 \min_X\operatorname{tr}(X^\top LX),\qquad
 X^\top X=I_2,\quad X^\top\mathbf1=0.
-$$
+```
 
 On a connected graph with at least three vertices, the second and third Laplacian eigenvectors solve this constrained problem. This explains the spectral initializer in the traditional pipeline. Repeated eigenvalues allow different bases, and disconnected graphs need additional care. The main animation deliberately uses a crowded, mixed initial arrangement instead, so the viewer can follow its movement toward a readable drawing.
 
 Phase agreement has a related expression. With $z_i=e^{\mathrm i\theta_i}$,
 
-$$
+```math
 V_{\rm pair}=K\sum_{\{i,j\}\in E}A_{ij}[1-\cos(\theta_i-\theta_j)]
 =\frac K2z^*Lz.
-$$
+```
 
 The shared mathematical object is a weighted difference penalty. The full force model contains additional nonlinear attraction, repulsion, and centering, so it cannot be replaced by this single quadratic form. The [references](../docs/references.md) identify the spectral and oscillator background.
 
@@ -73,11 +73,11 @@ The shared mathematical object is a weighted difference penalty. The full force 
 
 For two unanchored vertices joined by weight $w$, hold the coupling ramp at $\alpha=1$ and subtract their phase equations. With $\delta=\theta_1-\theta_2$,
 
-$$
+```math
 \dot\delta=\Delta\omega-2Kw\sin\delta.
-$$
+```
 
-When their intrinsic frequencies agree and their phases are close, $\dot\delta\approx-2Kw\delta$, giving $\delta(t)\approx\delta(0)e^{-2Kwt}$. Stronger coupling makes small differences decay faster. With unequal frequencies, a locked phase difference requires $|\Delta\omega|\leq2Kw$; under strict inequality the branch with $\cos\delta^*>0$ is locally stable. This is a two-oscillator calculation, not a synchronization test for the whole demonstration.
+When their intrinsic frequencies agree and their phases are close, $\dot\delta\approx-2Kw\delta$, giving $\delta(t)\approx\delta(0)e^{-2Kwt}$. Stronger coupling makes small differences decay faster. With unequal frequencies, a locked phase difference requires $|\Delta\omega|\leq2Kw$; under strict inequality the branch with $\cos\delta^*\gt 0$ is locally stable. This is a two-oscillator calculation, not a synchronization test for the whole demonstration.
 
 A corresponding graph calculation is possible near a common phase, with constant coupling, identical frequencies removed in a rotating frame, and no anchors. The linearized equation is $\dot\eta=-KL\eta$. Each eigenmode decays as $e^{-K\lambda_rt}$; the slowest nonconstant mode of a connected graph has time scale approximately $1/(K\lambda_2)$. This explains why weak connections can introduce a slower scale of agreement.
 
@@ -85,9 +85,9 @@ The actual example adds heterogeneous frequencies, a time-varying coupling ramp,
 
 Even adding an anchor potential does not make the full driven system a simple descent process. If $V$ includes pairwise and fixed-anchor terms, then $\dot\theta=\omega-\alpha\nabla V$ gives
 
-$$
+```math
 \frac{dV}{dt}=\nabla V^\top\omega-\alpha\|\nabla V\|^2.
-$$
+```
 
 The frequency term can have either sign. High agreement, phase locking, and a completely stationary phase vector therefore deserve separate checks.
 

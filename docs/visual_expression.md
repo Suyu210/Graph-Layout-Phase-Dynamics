@@ -58,9 +58,9 @@ Both panels have a common responsive display aspect ratio. The legacy player del
 
 A waveform is framed with a Hann window and transformed by a real FFT, following the short-time Fourier analysis framework of [Allen and Rabiner](references.md). For window length $N$ and hop $H$, the magnitude at frequency bin $k$ and frame $m$ is
 
-$$
+```math
 M_{k,m}=\left|\sum_{n=0}^{N-1}x[n+mH]w[n]e^{-2\pi\mathrm{i}kn/N}\right|.
-$$
+```
 
 After selecting a frequency band, the renderer uses $B=\log(1+M)/\max\log(1+M)$, with the all-zero case handled separately. Each column keeps at most $q$ entries whose values meet a threshold $\tau$ times that column's maximum. The default sparse selector uses $q=8$ and $\tau=0.18$; individual workflows can override them.
 

@@ -16,7 +16,7 @@ The central example tells a specific story: **four groups become internally cohe
 
 ## 1. One Graph, Two State Spaces
 
-The starting point is a nonnegative, symmetric adjacency matrix $A$, with $A_{ii}=0$. An edge exists when $A_{ij}>0$, and its weight controls interaction strength. The input-cleaning policy is explicit: absolute values, maximum symmetrization, thresholding, and normalization. Consequently, this representation does not preserve the semantics of signed or directed inputs.
+The starting point is a nonnegative, symmetric adjacency matrix $A$, with $A_{ii}=0$. An edge exists when $A_{ij}\gt 0$, and its weight controls interaction strength. The input-cleaning policy is explicit: absolute values, maximum symmetrization, thresholding, and normalization. Consequently, this representation does not preserve the semantics of signed or directed inputs.
 
 The missing information is added in two separate branches:
 
@@ -31,22 +31,22 @@ The missing information is added in two separate branches:
 
 Attraction alone would collapse connected vertices together. Repulsion alone would scatter them. The force model balances weighted attraction, pairwise repulsion, and weak centering. Away from the numerical distance floor, its force is $F=-\nabla E$, with
 
-$$
+```math
 \begin{aligned}
 E(X)={}&\underbrace{\sum_{(i,j)\in E}\frac{aA_{ij}}{3\ell}d_{ij}^{3}}_{\text{attraction}}
--\underbrace{\sum_{i<j}bq_{ij}\ell^2\log(d_{ij}/d_0)}_{\text{repulsion}}\\
+-\underbrace{\sum_{i\lt j}bq_{ij}\ell^2\log(d_{ij}/d_0)}_{\text{repulsion}}\\
 &+\underbrace{\frac{g}{2}\sum_i\|x_i\|^2}_{\text{centering}}.
 \end{aligned}
-$$
+```
 
-Here $d_{ij}=\|x_i-x_j\|$, $\ell$ sets a characteristic length, $a,b,g$ set the three force strengths, and $q_{ij}=1+0.08(\deg i+\deg j)$ adjusts repulsion by vertex degree. The reference length $d_0$ changes only an additive constant.
+Here $d_{ij}=\lVert x_i-x_j\rVert$, $\ell$ sets a characteristic length, $a,b,g$ set the three force strengths, and $q_{ij}=1+0.08(\deg i+\deg j)$ adjusts repulsion by vertex degree. The reference length $d_0$ changes only an additive constant.
 
 The force specifies **direction**; cooling limits **step size**:
 
-$$
+```math
 \Delta x_i=\frac{F_i}{\|F_i\|}\min(\|F_i\|,T_r),
 \qquad T_r=T_0\rho^r.
-$$
+```
 
 Zero force gives zero displacement. Larger early steps allow rearrangement; smaller later steps permit refinement. This is deterministic cooling, not Metropolis simulated annealing, and the discrete updates need not decrease energy monotonically.
 
@@ -56,20 +56,20 @@ Zero force gives zero displacement. Larger early steps allow rearrangement; smal
 
 Spatial proximity cannot by itself describe an internal dynamical state. Each vertex therefore carries an angle $\theta_i$ modulo $2\pi$, updated by
 
-$$
+```math
 \dot\theta_i=\omega_i
 +K\alpha(t)\sum_j A_{ij}\sin(\theta_j-\theta_i)
 +h\alpha(t)\sin(\phi_i-\theta_i).
-$$
+```
 
 The intrinsic frequency $\omega_i$ is derived from vertex strength. Weighted coupling encourages neighboring phases to align; $K$ sets its gain. The ramp $\alpha(t)$ introduces coupling gradually. The anchor term, with gain $h$ and target $\phi_i$, maintains distinctions between the four supplied groups. Explicit Euler steps advance the phases.
 
 Two measurements separate group agreement from individual edge agreement:
 
-$$
+```math
 R_S=\left|\frac{1}{|S|}\sum_{i\in S}e^{\mathrm{i}\theta_i}\right|,
 \qquad c_{ij}=\frac{1+\cos(\theta_i-\theta_j)}{2}.
-$$
+```
 
 $R_S$ measures concentration of phases in a set $S$; $c_{ij}$ measures agreement across one edge. Both lie in $[0,1]$. Global order uses all vertices, whereas mean group order averages $R_S$ over the four groups.
 
@@ -86,7 +86,7 @@ Thus, **low global order need not mean local disorder**. Nor does high group ord
 
 The two state spaces are different, but the same weighted Laplacian $L=D-A$, with $D_{ii}=\sum_j A_{ij}$, measures variation over their shared graph:
 
-$$
+```math
 \begin{aligned}
 \operatorname{tr}(X^\top LX)
 &=\sum_{(i,j)\in E}A_{ij}\|x_i-x_j\|^2,\\
@@ -94,7 +94,7 @@ $$
 &=K\sum_{(i,j)\in E}A_{ij}\bigl(1-\cos(\theta_i-\theta_j)\bigr),
 \quad z_i=e^{\mathrm{i}\theta_i}.
 \end{aligned}
-$$
+```
 
 The first expression penalizes geometric disagreement across weighted edges and motivates spectral initialization in the comparison pipelines. The second measures circular disagreement.
 
@@ -104,9 +104,9 @@ In the **unanchored, constant-coupling, identical-frequency** case, after removi
 
 Force balance does not necessarily preserve graph distances. To test a different geometric criterion, a separate stress-majorization solver fits Euclidean distances to shortest-path distances $\delta_{ij}$, using edge lengths $1/A_{ij}$ and weights $w_{ij}=\delta_{ij}^{-2}$:
 
-$$
-\sigma(X)=\sum_{i<j}w_{ij}\bigl(\|x_i-x_j\|-\delta_{ij}\bigr)^2.
-$$
+```math
+\sigma(X)=\sum_{i\lt j}w_{ij}\bigl(\|x_i-x_j\|-\delta_{ij}\bigr)^2.
+```
 
 | Synthetic graph | Force preset: normalized stress | Stress preset: normalized stress |
 | --- | ---: | ---: |
@@ -114,7 +114,7 @@ $$
 | Grid, 16 vertices | 0.1733 | **0.0238** |
 | Two-hub bridge, 14 vertices | 0.2285 | **0.0588** |
 
-Normalization divides by $\sum_{i<j}w_{ij}\delta_{ij}^2$. The stress presets better satisfy their target criterion on these examples. Initializations and iteration budgets differ, so this is a configured-pipeline comparison, not a controlled ranking of algorithms or visual quality. [Comparison drawings](reports/figures/layout_comparison.png); [evaluation design](docs/04_evaluation.md).
+Normalization divides by $\sum_{i\lt j}w_{ij}\delta_{ij}^2$. The stress presets better satisfy their target criterion on these examples. Initializations and iteration budgets differ, so this is a configured-pipeline comparison, not a controlled ranking of algorithms or visual quality. [Comparison drawings](reports/figures/layout_comparison.png); [evaluation design](docs/04_evaluation.md).
 
 The smaller parameter study also has a useful non-result: `balanced` and `slow_cooling` both stop after 92 updates and return the same metrics. More iterations in the configuration do not force the solver to use them. Likewise, the `compact` preset has a larger reported bounding box than `expanded` after coordinate normalization. These details make the saved configurations and coordinates as useful as the profile names. [Tuning examples](docs/03_methods.md#tuning-the-drawing).
 

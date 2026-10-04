@@ -73,9 +73,9 @@ The implementation advances phase dynamics per retained display-frame transition
 
 The stress branch computes weighted shortest paths, obtains an initial embedding with classical multidimensional scaling, and iterates a standard majorization update [Gansner et al.](references.md):
 
-$$
+```math
 X_{\rm new}=V^\dagger B(X)X,
-$$
+```
 
 where V is the Laplacian of the all-pairs stress weights, B has off-diagonal entries -w_ij delta_ij/max(d_ij,eps), and each diagonal is minus its row sum. Centering removes the translation ambiguity; V-dagger is the pseudoinverse. The classical exact majorization construction gives nonincreasing stress, but numerical tolerances and distance regularization must still be checked. The objective is nonconvex; this is not a global-minimum guarantee.
 
