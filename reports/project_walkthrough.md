@@ -45,16 +45,16 @@ The 3,200-step demonstration finishes with mean displacement about $1.03\times10
 
 ## 3. The Laplacian connects geometry and agreement
 
-Let $s_i=\sum_jA_{ij}$ and $L=\operatorname{diag}(s)-A$. Expanding the square gives
+Let $s_i=\sum_jA_{ij}$ and $L=\mathrm{diag}(s)-A$. Expanding the square gives
 
 ```math
 y^\top Ly=\sum_{\{i,j\}\in E}A_{ij}(y_i-y_j)^2.
 ```
 
-Strongly connected vertices pay a larger cost for disagreeing in the scalar state $y$. For two coordinate columns the corresponding cost is $\operatorname{tr}(X^\top LX)$. It again favors collapse unless we require a center and a scale:
+Strongly connected vertices pay a larger cost for disagreeing in the scalar state $y$. For two coordinate columns the corresponding cost is $\mathrm{tr}(X^\top LX)$. It again favors collapse unless we require a center and a scale:
 
 ```math
-\min_X\operatorname{tr}(X^\top LX),\qquad
+\min_X\mathrm{tr}(X^\top LX),\qquad
 X^\top X=I_2,\quad X^\top\mathbf1=0.
 ```
 

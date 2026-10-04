@@ -88,7 +88,7 @@ The two state spaces are different, but the same weighted Laplacian $L=D-A$, wit
 
 ```math
 \begin{aligned}
-\operatorname{tr}(X^\top LX)
+\mathrm{tr}(X^\top LX)
 &=\sum_{(i,j)\in E}A_{ij}\|x_i-x_j\|^2,\\
 \frac{K}{2}z^*Lz
 &=K\sum_{(i,j)\in E}A_{ij}\bigl(1-\cos(\theta_i-\theta_j)\bigr),

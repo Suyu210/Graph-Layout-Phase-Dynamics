@@ -32,7 +32,7 @@ Entries below the threshold (default 10^-12) are set to zero, then A is divided 
 Let G=(V,E,A), with V={0,...,n-1} and E={(i,j): i<j, A_ij>0}. Define the combinatorial degree k_i as the number of neighbors and the strength s_i=sum_j A_ij. They are different quantities. The weighted Laplacian is
 
 ```math
-L=D-A,\qquad D=\operatorname{diag}(s_0,\ldots,s_{n-1}).
+L=D-A,\qquad D=\mathrm{diag}(s_0,\ldots,s_{n-1}).
 ```
 
 For a scalar vector y, y^T L y=sum_(i,j in E) A_ij(y_i-y_j)^2. For a connected graph, the second eigenvalue is positive. This supports the spectral initialization and a local interpretation of phase relaxation; it is not a theorem about the final nonlinear drawing. See [Chung](references.md).
