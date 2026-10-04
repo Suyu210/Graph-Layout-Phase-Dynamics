@@ -13,7 +13,7 @@ Generated matrices are written under data/samples and are ignored by Git. Re-run
 ## Input Contract
 
 - CSV: a square numeric matrix without a header.
-- TXT: a square whitespace-delimited numeric matrix.
+- TXT: a square comma-delimited numeric matrix, read by the same loader as CSV.
 - NPY: a NumPy numeric matrix.
 - Entries must be finite. The default interpretation uses absolute weights, maximum symmetrization, zero diagonal, thresholding, and maximum-weight normalization.
 
@@ -25,7 +25,7 @@ Vertex indices are zero-based. Edges are stored once, with source < target. A CS
 python scripts/make_demo_audio.py
 ~~~
 
-This produces data/generated/demo.wav, a deterministic twelve-second, 8 kHz, 16-bit mono synthesized signal. The sparse-art baseline generates its own four-second motif. WAV files are generated locally and not committed.
+This produces data/generated/demo.wav, a deterministic twelve-second, 8 kHz, 16-bit mono synthesized signal. The sparse-art baseline generates its own four-second motif. WAV files are generated locally; the [standalone player](../reports/demos/README.md) embeds the twelve-second synthesized signal for offline viewing.
 
 The external-audio entry points accept a user-provided WAV. The implementation supports PCM WAV through the standard-library reader; it is not a general MP3 decoder. Use audio that you are entitled to process and redistribute. Frequencies above the input Nyquist frequency cannot be analyzed even if a preset's maximum frequency is higher.
 

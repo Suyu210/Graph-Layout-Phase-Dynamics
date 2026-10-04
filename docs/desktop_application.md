@@ -31,7 +31,21 @@ whole folder, not the executable alone. Python and its required libraries are
 bundled; the target still needs a compatible Windows system and a browser.
 No commercial recording is bundled.
 
-The original project contained a portable executable and a packaged self-test
-record. Those binaries are not redistributed here. Source tests and a
-headless application run are tracked separately from a fresh binary build;
-see the current [verification record](../reports/verification.md).
+The source edition has also been built with PyInstaller on Windows. A package
+check verifies the build's SHA256SUMS, copies the entire application directory
+outside the checkout, removes Python environment overrides, and runs the
+packaged executable's self-test:
+
+~~~text
+python experiments/check_windows_package.py
+~~~
+
+The recorded check passed for all 1,041 packaged files and the executable's
+traditional-layout self-test. Separate source runs exercise traditional,
+phase-colored, and audio-driven modes, including audio relocation. See the
+[package record](../reports/tables/windows_package_checks.json) and
+[verification notes](../reports/verification.md). A binary is generated locally
+by the build recipe; no GitHub Release asset has been published.
+
+These checks exercise the computation and packaging. Mouse-driven GUI use and
+compatibility with a second Windows machine have not been verified.

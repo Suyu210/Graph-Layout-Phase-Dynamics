@@ -38,6 +38,8 @@ Thus the table compares *configured pipelines*. The stress solver is being evalu
 
 The four force profiles vary attraction, repulsion, gravity, and cooling on community_8. They are design presets, not a one-factor-at-a-time causal experiment or an exhaustive hyperparameter search.
 
+The identical `balanced` and `slow_cooling` results are retained in the table. Both stop after 92 updates, despite different budgets and cooling rates. The preset names describe intended force settings; coordinate normalization means they do not order the reported bounding-box areas. [Settings and interpretation](03_methods.md#tuning-the-drawing).
+
 The multistart study uses four seeds on community_32. Centering and scale normalization remove translation and uniform scale; the Procrustes step permits proper rotation but not reflection. It is descriptive sensitivity evidence, with no significance test.
 
 ### Audio and visual variants

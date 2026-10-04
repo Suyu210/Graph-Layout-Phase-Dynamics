@@ -1,12 +1,14 @@
 # Provenance, Contributions, and Attribution
 
-This repository is a reorganized source edition of a group educational project on matrix-based graph visualization. The numerical implementations and visual experiments predate the public-edition documentation; the repository does not claim that the standard methods originated here.
+GLPD began as a group educational project on matrix-based graph visualization. This repository brings its numerical implementations, visual experiments, and results into a source edition with reproducible examples.
 
 ## Contribution Boundaries
 
-The maintainer, Suyu Hong, reports responsibility for the central presentation covering the assignment's five technical requirements and for the first draft and principal preparation of the written report. Other group members revised and polished the report and contributed to the group presentation. These statements describe the reported division of work; they do not establish sole authorship of every source file.
+The original presentation credits Ji Li, Suyu Hong, and Tengyue Pan.
 
-This edition consolidates the model descriptions, preserves the existing algorithmic branches, removes private path assumptions, and adds explicit reproduction and numerical-consistency checks. Its mathematical explanations should be read as analysis of the implementation, not as newly proved convergence theorems.
+The contribution summary supplied by the maintainer, Suyu Hong, identifies their work as the central presentation covering the assignment's five technical requirements, together with the first draft and principal preparation of the written report. Other group members revised and polished the report and contributed to the group presentation. Source-file authorship has not yet been fully attributed, so this summary should not be read as a sole-authorship claim for the code.
+
+The model descriptions explain the implemented equations and their assumptions. The standard layout and synchronization methods are credited below; no new convergence theorem is claimed.
 
 Complete source-level team attribution and redistribution licensing still require confirmation. No license grant or institutional endorsement is inferred from the existence of coursework files.
 
@@ -14,9 +16,9 @@ Complete source-level team attribution and redistribution licensing still requir
 
 Spectral graph methods, force-directed graph drawing, stress majorization, coupled-oscillator synchronization, and short-time Fourier analysis are established techniques. [References](references.md) identifies their sources. The implemented force law uses FR-type distance dependence with a degree-based repulsion modification and centering; it is not the complete ForceAtlas2 algorithm.
 
-## Public-Edition Changes
+## Preparing the Source Edition
 
-- Numerical source packages and tests are retained instead of replacing the project with a new demonstration.
+- The numerical packages, tests, and visual branches are preserved.
 - Finite-value validation is enforced at the common matrix-input boundary.
 - Test discovery includes the desktop tests and avoids ambiguous top-level imports.
 - Audio defaults use a generated signal and repository-relative paths.

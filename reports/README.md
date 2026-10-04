@@ -59,4 +59,4 @@ The original full-length soundtrack observations remain in the historical table.
 
 The project establishes a reproducible connection from cleaned matrix relations to geometric and circular states, then to interpretable visual artifacts. Its strongest evidence is small-scale numerical consistency and inspectable demonstrations. It does not establish optimal aesthetics, unsupervised community recovery, broad graph-family performance, or a new convergence theorem.
 
-The next useful experiments are matched-initialization comparisons, anchor ablations, phase timestep refinement, and screen-space/perceptual evaluation. [Verification](verification.md) distinguishes completed automated checks from GUI and browser surfaces that still need inspection.
+The next useful experiments are matched-initialization comparisons, anchor ablations, phase timestep refinement, and screen-space/perceptual evaluation. [Verification](verification.md) records the automated checks, browser inspection, and remaining desktop GUI and platform limits.

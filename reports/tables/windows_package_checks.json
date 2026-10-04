@@ -1,0 +1,13 @@
+{
+  "platform": "Windows",
+  "returncode": 0,
+  "wall_seconds": 20.439,
+  "package_files": 1041,
+  "sha256_manifest_verified": true,
+  "executable_sha256": "b9e2131b1899f07c9d044945c743d3b1b33ec7d72a3d39a92c0878f4fcdcff58",
+  "working_directory_outside_checkout": true,
+  "python_environment_removed": true,
+  "tkinter_included": true,
+  "traditional_self_test_passed": true,
+  "manual_gui_checked": false
+}

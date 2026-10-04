@@ -1,8 +1,40 @@
 {
-  "svg_documents_parsed": 63,
+  "svg_documents_parsed": 74,
   "clean_phase_endpoints_equal": true,
   "combined_player_unique_ids": true,
   "relative_audio_exists": true,
   "max_stress_increase": 0.0,
-  "browser_playback_checked": false
+  "audio_presets": {
+    "expressive_live": {
+      "node_count": 32,
+      "edge_count": 86,
+      "audio_seconds": 12.0
+    },
+    "scientific": {
+      "node_count": 32,
+      "edge_count": 86,
+      "audio_seconds": 12.0
+    },
+    "peak_aware": {
+      "node_count": 32,
+      "edge_count": 86,
+      "audio_seconds": 12.0
+    },
+    "peak_aware_coherence_breath": {
+      "node_count": 32,
+      "edge_count": 86,
+      "audio_seconds": 12.0
+    },
+    "peak_aware_soft_pulse": {
+      "node_count": 32,
+      "edge_count": 86,
+      "audio_seconds": 12.0
+    },
+    "peak_aware_soft_pulse_lite": {
+      "node_count": 32,
+      "edge_count": 86,
+      "audio_seconds": 12.0
+    }
+  },
+  "browser_playback_checked_by_this_script": false
 }

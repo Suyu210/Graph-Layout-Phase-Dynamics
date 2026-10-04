@@ -81,17 +81,17 @@
     {
       "source": "traditional_minimal/reports/community_8_traditional_metrics.json",
       "numeric_rows": 10,
-      "sha256": "d486f77f5775b58e63f65961b21a80431e8ddda38bb74d63cf5e78bb76a8da89"
+      "sha256": "c71d5b004bf070436bbb76e7778752e947a2990fd7c979d785a29fce74432ee9"
     },
     {
       "source": "traditional_minimal/reports/grid_9_traditional_metrics.json",
       "numeric_rows": 10,
-      "sha256": "de8c5c1e972fa77ea9875d122b95b6af6ea3f6d8b3a24026007ff8b46350a2d8"
+      "sha256": "a4601355700e5ab61383a6f64e4503a51c55042f676697e6f8f72af7ddad0f14"
     },
     {
       "source": "traditional_minimal/reports/hub_bridge_10_traditional_metrics.json",
       "numeric_rows": 10,
-      "sha256": "d29d8e4a831864bffc9d6c459434830fecc3877e60fec7ab06c9aa1189e9bc45"
+      "sha256": "23d7db7ad1a378016b4ca85e4075379fb928335512ce2d94513c9fae39f99fd8"
     }
   ],
   "figures": {

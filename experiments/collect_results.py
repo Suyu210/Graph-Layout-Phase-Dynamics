@@ -12,6 +12,7 @@ import numpy as np
 from phase_field_minimal.config import PhaseFieldConfig
 from traditional_minimal.force_layout import ForceLayoutConfig
 from traditional_high_order.h1_stress_majorization.stress_majorization import StressMajorizationConfig
+from reproduce import JOBS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,7 +30,8 @@ def numeric_rows(value, prefix=""):
 
 def main():
     receipt = json.loads((ROOT / "outputs/reproduction/receipt_all.json").read_text(encoding="utf-8"))
-    if len(receipt["jobs"]) != 14 or any(row["returncode"] for row in receipt["jobs"]):
+    expected_jobs = [name for group in JOBS.values() for name, _ in group]
+    if [row["job"] for row in receipt["jobs"]] != expected_jobs or any(row["returncode"] for row in receipt["jobs"]):
         raise RuntimeError("Complete the full successful reproduction before collecting results.")
     tables = ROOT / "reports/tables"
     figures = ROOT / "reports/figures"
@@ -38,7 +40,7 @@ def main():
     rows, sources = [], []
     for path in sorted((ROOT / "outputs").rglob("*.json")):
         rel = path.relative_to(ROOT / "outputs").as_posix()
-        if "/reports/" not in rel or "desktop_smoke" in rel:
+        if "/reports/" not in rel or rel.startswith("reproduction/"):
             continue
         if not any(s in path.name for s in ("metrics", "summary", "metadata")):
             continue
@@ -60,9 +62,13 @@ def main():
         "execution_receipt.json": "reproduction/receipt_all.json",
         "test_receipt.json": "reproduction/receipt_tests.json",
         "artifact_checks.json": "reproduction/artifact_checks.json",
+        "desktop_modes_checks.json": "reproduction/desktop_modes_checks.json",
     }
     for name, rel in files.items():
         shutil.copyfile(ROOT / "outputs" / rel, tables / name)
+    package_check = ROOT / "outputs/reproduction/windows_package_checks.json"
+    if package_check.is_file():
+        shutil.copyfile(package_check, tables / package_check.name)
     visuals = {
         "layout_comparison": "traditional_high_order/h3_visual_report_pack/figures/traditional_high_order_comparison_grid.svg",
         "phase_final": "phase_field_minimal/figures/community_32_diverse_phase_field.svg",

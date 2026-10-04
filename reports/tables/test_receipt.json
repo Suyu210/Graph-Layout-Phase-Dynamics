@@ -9,7 +9,7 @@
         "scripts/run_tests.py"
       ],
       "returncode": 0,
-      "wall_seconds": 2.037,
+      "wall_seconds": 2.07,
       "log": "outputs/reproduction/tests.log"
     }
   ],

@@ -32,6 +32,7 @@ JOBS = {
     "desktop": [
         ("desktop_smoke", ["scripts/run_desktop_app.py", "--self-test",
                            "--output", "outputs/reproduction/desktop_smoke"]),
+        ("desktop_modes", ["experiments/check_desktop_modes.py"]),
     ],
 }
 

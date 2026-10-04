@@ -1,6 +1,6 @@
 # Reproducing the Experiments
 
-Install from the repository root as described in [the README](../README.md). The commands below write only to the public checkout's generated-data and outputs directories. A fresh checkout is the simplest way to ensure unmodified synthetic inputs.
+Install from the repository root as described in [the README](../README.md). Reproduction writes to the public checkout's generated-data and outputs directories; collection and figure commands refresh files under reports. A fresh checkout is the simplest way to ensure unmodified synthetic inputs.
 
 ## Complete Run
 
@@ -10,11 +10,22 @@ python experiments/check_dynamics.py
 python experiments/verify_artifacts.py
 python experiments/reproduce.py --group tests
 python experiments/collect_results.py
+python experiments/build_viewing_files.py
 ~~~
 
-The first command executes the existing entry points sequentially and stops at the first failure. It writes per-job logs and a JSON receipt. The diagnostic requires the phase result from that run. Structural checks parse SVGs, compare clean/annotated endpoints, and check stress history. The extra test-only receipt identifies the final test run. The last command refreshes compact numeric tables, SVG figures, an environment manifest, and the effective-default configuration snapshot.
+The first command executes 15 workflow commands sequentially and stops at the first failure. It writes per-job logs and a JSON receipt. The diagnostic requires the phase result from that run. Structural checks parse SVGs, compare clean/annotated endpoints, check stress history, and require all six audio presets and their exported files. The extra test-only receipt identifies the final test run. Collection refreshes compact numeric tables, SVG figures, an environment manifest, and the effective-default configuration snapshot. The viewing-file command writes a standalone HTML player with embedded synthetic audio and a silent 48-frame GIF preview.
 
 PNG previews are derived from the corresponding SVG figures and committed for convenient viewing; collect_results refreshes the numerical evidence and SVG sources, not the PNG renderings.
+
+## README Trajectory Figure
+
+~~~sh
+python experiments/render_readme_story.py
+~~~
+
+This standalone figure command reruns the documented 32-vertex, 240-frame demonstration through the existing numerical APIs. It checks all 31 phase metrics against the recorded baseline before writing [the SVG](../reports/figures/readme_trajectory.svg) and [the per-frame CSV](../reports/tables/readme_trajectory.csv). It requires the installed package but not the full output tree. The committed PNG is a raster preview of that SVG.
+
+All three snapshots use one coordinate transform. The curves plot mean within-group order and global order against normalized display progress, not solver time. Cyclic fill colors encode phase; outer rings encode the supplied groups. The different line styles also distinguish the curves without relying on color.
 
 ## Individual Workflows
 
@@ -33,6 +44,7 @@ PNG previews are derived from the corresponding SVG figures and committed for co
 | V3 | scripts/run_art_matrix_tapestry.py | Archived Matrix Tapestry extension |
 | V4 | scripts/build_synchronized_visual_showcase.py | visual_showcase/r1_force_phase_and_audio_poster |
 | D1 | scripts/run_desktop_app.py --self-test --output outputs/my_desktop_check | Headless application smoke test |
+| D2 | experiments/check_desktop_modes.py | Actual runs of all three application modes, including an audio folder relocation check |
 
 For V2, the historical option name both means **all six** modes. Select one of scientific, expressive_live, peak_aware, peak_aware_soft_pulse, peak_aware_soft_pulse_lite, or peak_aware_coherence_breath to run only that preset.
 
@@ -48,14 +60,24 @@ Other groups are tests, layouts, and desktop. The orchestrator gives each deskto
 
 [baseline.json](configs/baseline.json) is a captured description of dataclass defaults and entry-point overrides. It is not an alternative configuration loader. Edit the appropriate typed configuration or pass it to the Python pipeline API for a new experiment; preserve the baseline report separately.
 
-The verified environment is Python 3.12.14, NumPy 2.5.3, Pillow 12.3.0, Windows. See [execution_receipt.json](../reports/tables/execution_receipt.json) for actual per-command wall times. The initial full run took about four minutes on the local machine; this is not a hardware-independent runtime promise. Rendering and writing files are included.
+The verified environment is Python 3.12.14, NumPy 2.5.3, Pillow 12.3.0, Windows. See [execution_receipt.json](../reports/tables/execution_receipt.json) for actual per-command wall times. Rendering and writing files are included; timings depend on the machine.
 
 SVG/HTML viewers use local relative assets and require no network connection after installation. Some browsers restrict local media or SVG animation. The desktop interface can serve its result directory over loopback; no public web deployment is performed.
+
+## Windows Package Check
+
+After installing the `desktop-build` extra and running [the build command](../docs/desktop_application.md), run:
+
+~~~sh
+python experiments/check_windows_package.py
+~~~
+
+The build includes `README.txt`, `BUILD_INFO.json`, and `SHA256SUMS.txt`. The check verifies every listed hash, copies the entire application into a new system temporary directory outside the checkout, removes Python environment overrides, and runs the copied executable's traditional self-test. Its temporary copy is retained for inspection. This tests a fresh bundled executable without source imports; it does not exercise visible GUI controls or prove compatibility with another Windows machine. The three source-level application modes are checked separately by D2.
 
 ## Reproduction Boundaries
 
 - The historical full-length music example is documented numerically, not rerun or redistributed.
 - A 3x speed control changes playback timing, not numerical integration.
 - The initial-condition seeds, phase update count, anchors, and coordinate normalization matter; changing them produces a new experiment.
-- The optional Windows binary-build recipe is retained, but a newly bundled executable has not been built or tested in this edition.
+- The optional Windows build and independent executable self-test have a separate [receipt](../reports/tables/windows_package_checks.json); they are not part of the cross-platform reproduction command.
 - No claims are made about cross-platform GUI packaging or large-graph performance.

@@ -1,3 +1,5 @@
+import base64
+import re
 import tempfile
 from pathlib import Path
 import unittest
@@ -80,3 +82,21 @@ class ShowcaseTests(unittest.TestCase):
             path.write_text("<svg/>", encoding="utf-8")
             with self.assertRaises(ValueError):
                 svg_duration_seconds(path)
+
+    def test_embedded_audio_survives_relocation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            svg, audio, output = root / "input.svg", root / "audio.wav", root / "player.html"
+            svg.write_text(SVG, encoding="utf-8")
+            content = b"RIFF\x00\x01\x02\x03WAVE"
+            audio.write_bytes(content)
+            build_page(svg, svg, audio, output, embed_audio=True)
+            audio.unlink()
+            svg.unlink()
+            moved = root / "elsewhere" / "player.html"
+            moved.parent.mkdir()
+            output.rename(moved)
+            page = moved.read_text(encoding="utf-8")
+            encoded = re.search(r'src="data:audio/wav;base64,([^"]+)"', page).group(1)
+            self.assertEqual(base64.b64decode(encoded), content)
+            self.assertNotIn('src="audio.wav"', page)

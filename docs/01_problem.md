@@ -4,7 +4,7 @@
 
 A matrix can contain strong within-group relations and a few weak connections between groups. The entries are exact, but those patterns are difficult to read from a table alone. A drawing can expose them, yet an attractive drawing can also be misleading: distance, area, color, and animation need explicit meanings.
 
-The project asks how to construct an inspectable visual representation of a weighted graph while retaining a traceable connection to the matrix. The main example contains four predefined groups of eight vertices. It is deliberately small enough to inspect individual edges and repeat the numerical calculation.
+The project asks how to construct a readable graph drawing whose geometry, color, and motion can each be explained from the matrix and the model. The main example contains four predefined groups of eight vertices. It is small enough to inspect individual edges and repeat the numerical calculation.
 
 Three distinct tasks arise:
 
@@ -14,11 +14,25 @@ Three distinct tasks arise:
 
 The distinction matters. A short edge is a geometric result; a shared hue is a phase result. One does not imply the other.
 
-## Gap and Goal
+## Why Keep the Whole Trajectory?
 
-The practical gap is between a matrix, a numerical trajectory, and an interpretable demonstration. A single final image hides initialization, stopping behavior, and sensitivity to parameters. A colorful animation can hide the fact that group labels were supplied. A tiny final displacement can result from a tiny step cap rather than balanced forces.
+A final image leaves several questions unanswered. How much organization was already present in the initial coordinates? Did the solver reach force balance, or did its step cap simply become small? Did the colors reveal groups, or were those groups supplied? Keeping the trajectories, configurations, and measurements makes those questions answerable.
 
-The goal is therefore not to claim a generally optimal or objectively beautiful layout. It is to connect each visible feature to a defined mathematical quantity, expose alternative objectives, and retain enough numerical outputs to challenge the visual interpretation.
+The drawing needs to show strong and weak connections without burying them under overlap, motion, or glow. That makes tuning a compromise between geometry and presentation: moving vertices changes the layout, while dimming a bridge or slowing playback changes how it is read. The experiments keep those decisions separate.
+
+## The Five Technical Questions
+
+The original project brief asked for an account of matrix-to-graph mapping, physical-model construction, implementation, parameter adjustment, and color injection. These remain the organizing questions of this source edition:
+
+| Question | Where to follow it |
+| --- | --- |
+| How do matrix entries become a graph? | [Graph and matrix definitions](02_formulation.md#2-graph-and-matrix), plus the worked example in the [project walkthrough](../reports/project_walkthrough.md) |
+| How is the physical model constructed? | [Forces, potential, and phase equation](02_formulation.md) |
+| How is it implemented? | [Algorithms, interfaces, and computational cost](03_methods.md) |
+| How do parameters change the shape and motion? | [Tuning the drawing](03_methods.md#tuning-the-drawing) and [recorded comparisons](../reports/README.md) |
+| How are colors and other visual channels assigned? | [Visual mappings and audio experiments](visual_expression.md) |
+
+The [scope map](scope.md) also covers the later stress, stability, audio, tapestry, and desktop work, including earlier results that cannot be reproduced from the redistributed inputs alone.
 
 ## Assumptions and Exclusions
 

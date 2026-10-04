@@ -31,9 +31,28 @@ def main():
     history = np.loadtxt(history_path, delimiter=",", skiprows=1)[:, 1]
     max_increase = float(np.diff(history).max(initial=0))
     assert max_increase <= 1e-7, "Stress increased beyond numerical tolerance."
+    expected_modes = {"scientific", "expressive_live", "peak_aware", "peak_aware_soft_pulse",
+                      "peak_aware_soft_pulse_lite", "peak_aware_coherence_breath"}
+    modes = {}
+    for path in (ROOT / "outputs/art_expressive_renderer").rglob("*_metadata.json"):
+        metadata = json.loads(path.read_text(encoding="utf-8"))
+        if "audio_visual_mode" not in metadata:
+            continue
+        mode = metadata["audio_visual_mode"]
+        assert mode not in modes, f"Duplicate metadata for {mode}"
+        for artifact in metadata["artifacts"].values():
+            assert Path(artifact).is_file(), artifact
+        assert metadata["node_count"] == 32 and metadata["edge_count"] == 86
+        assert metadata["animation_metrics"]["animation_duration_seconds"] == metadata["audio_summary"]["duration_seconds"]
+        if mode != "scientific":
+            assert metadata["poster_config"]["audio_none_end_state"]
+        modes[mode] = {"node_count": metadata["node_count"], "edge_count": metadata["edge_count"],
+                       "audio_seconds": metadata["audio_summary"]["duration_seconds"]}
+    assert set(modes) == expected_modes, f"Audio presets incomplete: {set(modes)}"
     result = dict(svg_documents_parsed=len(svg_files), clean_phase_endpoints_equal=True,
                   combined_player_unique_ids=True, relative_audio_exists=True,
-                  max_stress_increase=max_increase, browser_playback_checked=False)
+                  max_stress_increase=max_increase, audio_presets=modes,
+                  browser_playback_checked_by_this_script=False)
     (ROOT / "outputs/reproduction/artifact_checks.json").write_text(
         json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps(result, indent=2))

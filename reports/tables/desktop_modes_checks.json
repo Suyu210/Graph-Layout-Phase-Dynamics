@@ -1,0 +1,25 @@
+{
+  "modes": [
+    {
+      "mode": "traditional",
+      "primary_artifact": "check_traditional/animations/community_32_traditional_evolution.svg",
+      "svg_documents_parsed": 1,
+      "wall_seconds": 14.505
+    },
+    {
+      "mode": "phase",
+      "primary_artifact": "check_phase/animations/community_32_phase_field_clean_evolution_player.html",
+      "svg_documents_parsed": 2,
+      "wall_seconds": 16.525
+    },
+    {
+      "mode": "audio_poster",
+      "primary_artifact": "check_audio_poster/animations/community_32_audio_audio_driven_peak_aware_coherence_breath_long_exposure_player.html",
+      "svg_documents_parsed": 3,
+      "wall_seconds": 15.29
+    }
+  ],
+  "relocated_audio_sha256": "2d73a2ef0abd933aa66f03dca35a1cf642e97b501a06d28eec8ac5d68cca1d62",
+  "relocated_audio_relative_source": true,
+  "manual_gui_checked": false
+}

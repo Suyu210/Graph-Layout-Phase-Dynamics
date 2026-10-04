@@ -12,7 +12,7 @@
 
 ## Algorithm 1: Matrix to Graph and Initial Coordinates
 
-1. Load CSV, whitespace-delimited TXT, or NPY; reject nonsquare or nonfinite input.
+1. Load comma-delimited CSV/TXT or NPY; reject nonsquare or nonfinite input.
 2. Clean into A as specified in [Formulation](02_formulation.md), recording the loss of sign, direction, and loops.
 3. Build one edge per positive upper-triangular entry; compute degree, strength, and connected components.
 4. Form L=D-A. For the traditional spectral path, take eigenvector columns 1 and 2 after sorting eigenvalues, then center and scale the coordinates.
@@ -86,6 +86,36 @@ The initialization study uses four seeds and compares centered, scale-normalized
 Layout animation can resample a recorded path approximately uniformly in cumulative vertex motion. This spreads rapid early changes over more viewing time while preserving the sampled endpoints; interpolation does not add numerical optimization steps.
 
 The audio branch computes windowed Fourier magnitudes and band/envelope features. Per-frame thresholding plus top-k selection produces a sparse time-frequency matrix. Graph-art rendering uses those features to modulate exposure, flashes, and halos. It does not change A, force parameters, or phase coupling. [Visual expression](visual_expression.md) records each variant and its limits.
+
+## Tuning the Drawing
+
+Start with the symptom in the drawing, then identify the relevant model term. The directions below follow the implemented equations; they are starting points for comparison, not guarantees about the final nonconvex layout.
+
+| Symptom | Parameters to inspect | Tradeoff to check |
+| --- | --- | --- |
+| Vertices crowd together | Increase `repulsion` relative to `attraction`; inspect the force residual | More separation can stretch edges and enlarge the raw layout |
+| Linked groups pull apart | Increase `attraction` or `gravity` | Strong attraction can crowd a group; gravity also compresses distances between components |
+| Early motion jumps too far | Reduce `initial_temperature` | Smaller steps can require more updates |
+| Motion stops before the forces balance | Compare force magnitudes with the temperature; adjust `cooling`, budget, and stopping tolerance | A larger budget has no effect if early stopping triggers first |
+| Group colors align too quickly | Reduce `phase_coupling` or delay the ramp | Weaker coupling can leave larger phase differences at the end |
+| Distinct groups converge toward similar hues | Inspect anchor targets and `community_phase_anchor_strength` | Stronger anchors make the supplied labels more influential |
+| The initial color mixture is hard to see | Increase `phase_initial_hold_fraction` | Holding longer leaves fewer phase-update transitions at a fixed frame count |
+| Bright halos obscure vertices | Reduce rendering gains or choose a soft-pulse preset | Less glow makes weak musical events less visible; the numerical states are unchanged |
+
+The [four-profile sweep](../src/traditional_minimal/sweep.py) uses the same `community_8` matrix, spectral initialization, and solver seed. It changes several settings together:
+
+| Preset | Attraction | Repulsion | Gravity | Cooling | Maximum updates | Actual updates |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `balanced` | 0.055 | 0.045 | 0.025 | 0.965 | 220 | 92 |
+| `compact` | 0.075 | 0.030 | 0.045 | 0.965 | 220 | 73 |
+| `expanded` | 0.040 | 0.075 | 0.015 | 0.965 | 220 | 107 |
+| `slow_cooling` | 0.055 | 0.045 | 0.025 | 0.985 | 320 | 92 |
+
+`balanced` and `slow_cooling` return identical recorded metrics: mean edge length 0.740618 and the edge-length proxy 0.331474. Both reach the displacement stopping condition before their budgets. The slower schedule therefore buys no measured improvement in this run.
+
+The names also need care. The reported bounding-box area is 2.650501 for `compact` and 2.389511 for `expanded`. The solver recenters and rescales each final drawing so its largest absolute coordinate is one before those metrics are computed. These areas describe shape in normalized coordinates; they cannot establish that the raw compact layout occupies more space. [Complete sweep table](../reports/tables/parameter_sweep.csv).
+
+For a new matrix, keep its cleaning settings and initial coordinates fixed, change one parameter family, and inspect both the saved coordinates and the rendered drawing. Record the final force residual, the appropriate distance metric, and any visible overlap. For phase changes, also record the anchor strength, integration step, and number of updates: changing the frame count currently changes the numerical phase trajectory.
 
 ## Implementation Map and Interfaces
 

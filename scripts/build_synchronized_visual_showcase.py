@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import os
 import re
 from html import escape
@@ -83,11 +84,12 @@ def inline_svg(
     )
 
 
-def build_page(phase_svg: Path, poster_svg: Path, audio: Path, output: Path) -> None:
+def build_page(phase_svg: Path, poster_svg: Path, audio: Path, output: Path, *, embed_audio: bool = False) -> None:
     phase_duration = svg_duration_seconds(phase_svg)
     poster_duration = svg_duration_seconds(poster_svg)
     output.parent.mkdir(parents=True, exist_ok=True)
-    audio_url = relative_url(audio, output)
+    audio_url = ("data:audio/wav;base64," + base64.b64encode(audio.read_bytes()).decode("ascii")
+                 if embed_audio else relative_url(audio, output))
     phase_markup = inline_svg(phase_svg, "phase")
     poster_markup = inline_svg(poster_svg, "poster", remove_text=True, crop_top=90.0, crop_bottom=44.0)
     output.write_text(
@@ -138,7 +140,7 @@ def build_page(phase_svg: Path, poster_svg: Path, audio: Path, output: Path) -> 
       <audio id="audio" controls preload="metadata">
         <source src="{escape(audio_url, quote=True)}" type="audio/wav">
       </audio>
-      <button id="speed3x" type="button" aria-label="Toggle 3x playback speed">3x</button>
+      <button id="speed3x" type="button" aria-label="Toggle 3x playback speed" aria-pressed="false">3x</button>
     </section>
   </main>
   <script>
@@ -171,9 +173,27 @@ def build_page(phase_svg: Path, poster_svg: Path, audio: Path, output: Path) -> 
     initializeSvg(posterSvg);
     audio.addEventListener("loadedmetadata", syncVisuals);
     audio.addEventListener("timeupdate", syncVisuals);
-    audio.addEventListener("seeking", syncVisuals);
-    audio.addEventListener("seeked", syncVisuals);
-    audio.addEventListener("play", () => {{ state.textContent = audio.playbackRate === 3 ? "synchronized playback | 3x" : "synchronized playback"; }});
+    function describePlayback() {{
+      state.textContent = audio.ended ? "target state" : (audio.paused ? "paused" : "synchronized playback") + (audio.playbackRate === 3 ? " | 3x" : "");
+    }}
+    let animationRequest = null;
+    function animatePlayback() {{
+      syncVisuals();
+      animationRequest = audio.paused || audio.ended ? null : requestAnimationFrame(animatePlayback);
+    }}
+    function stopPlaybackClock() {{
+      if (animationRequest !== null) cancelAnimationFrame(animationRequest);
+      animationRequest = null;
+      syncVisuals();
+      describePlayback();
+    }}
+    audio.addEventListener("seeking", () => {{ syncVisuals(); describePlayback(); }});
+    audio.addEventListener("seeked", () => {{ syncVisuals(); describePlayback(); }});
+    audio.addEventListener("play", () => {{
+      describePlayback();
+      if (animationRequest === null) animatePlayback();
+    }});
+    audio.addEventListener("pause", stopPlaybackClock);
     audio.addEventListener("ended", () => {{ syncVisuals(); state.textContent = "target state"; }});
     audio.addEventListener("error", () => {{ state.textContent = "audio source unavailable"; }});
     speed3x.addEventListener("click", () => {{
@@ -181,7 +201,7 @@ def build_page(phase_svg: Path, poster_svg: Path, audio: Path, output: Path) -> 
       audio.playbackRate = enableFastPlayback ? 3 : 1;
       speed3x.classList.toggle("active", enableFastPlayback);
       speed3x.setAttribute("aria-pressed", String(enableFastPlayback));
-      state.textContent = enableFastPlayback ? "synchronized playback | 3x" : "synchronized playback";
+      describePlayback();
       if (enableFastPlayback && audio.paused) audio.play().catch(() => {{ state.textContent = "select play on the audio control"; }});
     }});
   </script>
@@ -189,6 +209,7 @@ def build_page(phase_svg: Path, poster_svg: Path, audio: Path, output: Path) -> 
 </html>
 """,
         encoding="utf-8",
+        newline="\n",
     )
 
 
@@ -198,11 +219,12 @@ def main() -> None:
     parser.add_argument("--poster-svg", type=Path, default=DEFAULT_POSTER)
     parser.add_argument("--audio", type=Path, default=DEFAULT_AUDIO)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--embed-audio", action="store_true", help="Include the WAV so the HTML can be opened and shared on its own.")
     args = parser.parse_args()
     for path in (args.phase_svg, args.poster_svg, args.audio):
         if not path.exists():
             raise FileNotFoundError(path)
-    build_page(args.phase_svg, args.poster_svg, args.audio, args.output)
+    build_page(args.phase_svg, args.poster_svg, args.audio, args.output, embed_audio=args.embed_audio)
     print(args.output)
 
 

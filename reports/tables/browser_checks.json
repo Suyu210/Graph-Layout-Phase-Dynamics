@@ -1,0 +1,29 @@
+{
+  "date_utc": "2026-10-04",
+  "method": "Browser UI inspection over loopback HTTP",
+  "artifact": "reports/demos/synchronized.html",
+  "sha256": "2af1896bbcdf498e5e6216d9054d6bdeb3ec510052d1d2e618c70cca529ac3f0",
+  "one_x_to_final_state": true,
+  "three_x_to_final_state": true,
+  "pause_freezes_both_views": true,
+  "seek_returns_both_views_to_start": true,
+  "restart_after_seek": true,
+  "embedded_audio_loaded_without_error": true,
+  "desktop_two_panels_visible": true,
+  "mobile_requested_viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "mobile_document_width": 375,
+  "mobile_scroll_width": 375,
+  "mobile_panels_and_controls_visible": true,
+  "physical_audio_audibility_checked": false,
+  "native_desktop_gui_checked": false,
+  "gif_preview": {
+    "frames": 48,
+    "source_display_states": 240,
+    "fixed_coordinate_scale": true,
+    "initial_middle_final_inspected": true
+  },
+  "sha256_line_endings": "LF"
+}
