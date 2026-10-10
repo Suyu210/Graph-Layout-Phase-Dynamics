@@ -14,9 +14,9 @@
 
 ## Three Geometric Quantities Must Not Be Conflated
 
-1. **Force potential E(X):** the cubic-attraction/log-repulsion/centering expression associated with the force field outside its distance floor.
-2. **Graph-distance stress:** the all-pairs objective sigma and normalized sigma_norm defined in [Formulation](02_formulation.md), minimized by the stress-majorization branch.
-3. **Legacy weighted_stress metric:** sum over edges of A_ij (d_ij - 0.55)^2. This is an equal-edge-length proxy. It is neither E nor all-pairs stress.
+1. **Force potential $E(X)$:** the cubic-attraction/log-repulsion/centering expression associated with the force field outside its distance floor.
+2. **Graph-distance stress:** the all-pairs objective $\sigma$ and normalized $\sigma_{\mathrm{norm}}$ defined in [Formulation](02_formulation.md), minimized by the stress-majorization branch.
+3. **Legacy `weighted_stress` metric:** $\sum_{(i,j)\in E}A_{ij}(d_{ij}-0.55)^2$. This is an equal-edge-length proxy. It is neither $E$ nor all-pairs stress.
 
 Overlap count uses a fixed center-distance threshold of 0.035 in numerical coordinates. It does not test the actual radii of rendered nodes or halos. The figures also fit coordinates to their panels, sometimes with separate horizontal and vertical scaling; numerical distance ratios should be read from the coordinates and metrics, not measured off those images. Screen-space overlap and numerical overlap are different checks.
 
@@ -26,7 +26,7 @@ Overlap count uses a fixed center-distance threshold of 0.035 in numerical coord
 
 The community_32 generator has 32 vertices, 86 edges, four known groups, and one connected component. The crowded initial layout uses seed 41 and spread 0.018. Force parameters and phase parameters are saved in [the configuration snapshot](../experiments/configs/baseline.json). Layout runs for 3,200 iterations; phase trajectories use 240 frames. Clean and annotated players should share their numerical endpoints.
 
-The phase report's large within-group order must be read together with the nonzero anchor gain h=0.25 and supplied index blocks. This experiment tests the behavior of that construction, not whether Kuramoto dynamics independently discovers communities.
+The phase report's large within-group order must be read together with the nonzero anchor gain $h=0.25$ and supplied index blocks. This experiment tests the behavior of that construction, not whether Kuramoto dynamics independently discovers communities.
 
 ### Traditional layout alternatives
 

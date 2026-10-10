@@ -13,9 +13,9 @@
 ## Algorithm 1: Matrix to Graph and Initial Coordinates
 
 1. Load comma-delimited CSV/TXT or NPY; reject nonsquare or nonfinite input.
-2. Clean into A as specified in [Formulation](02_formulation.md), recording the loss of sign, direction, and loops.
+2. Clean into $A$ as specified in [Formulation](02_formulation.md), recording the loss of sign, direction, and loops.
 3. Build one edge per positive upper-triangular entry; compute degree, strength, and connected components.
-4. Form L=D-A. For the traditional spectral path, take eigenvector columns 1 and 2 after sorting eigenvalues, then center and scale the coordinates.
+4. Form $L=D-A$. For the traditional spectral path, take eigenvector columns 1 and 2 after sorting eigenvalues, then center and scale the coordinates.
 
 ~~~text
 A <- clean(load(M))
@@ -47,7 +47,7 @@ return X, displacement history, captured positions
 
 The slow demonstration fixes the iteration count. The traditional default and parameter-sweep configurations have different stopping rules and output normalization. A displacement trace from one preset should not be compared with another without checking these choices.
 
-For diagnostics, inspect both mean displacement and the *unclipped* force residual. If temperature is tiny, small moves can hide a large residual. The public consistency check also compares one solver update with the analytically computed force and checks F=-grad E numerically away from collisions.
+For diagnostics, inspect both mean displacement and the *unclipped* force residual. If temperature is tiny, small moves can hide a large residual. The public consistency check also compares one solver update with the analytically computed force and checks $F=-\nabla E$ numerically away from collisions.
 
 ## Algorithm 3: Weighted Phase Evolution
 
@@ -77,7 +77,13 @@ The stress branch computes weighted shortest paths, obtains an initial embedding
 X_{\rm new}=V^\dagger B(X)X,
 ```
 
-where V is the Laplacian of the all-pairs stress weights, B has off-diagonal entries -w_ij delta_ij/max(d_ij,eps), and each diagonal is minus its row sum. Centering removes the translation ambiguity; V-dagger is the pseudoinverse. The classical exact majorization construction gives nonincreasing stress, but numerical tolerances and distance regularization must still be checked. The objective is nonconvex; this is not a global-minimum guarantee.
+where $V$ is the Laplacian of the all-pairs stress weights. The off-diagonal entries of $B$ are
+
+```math
+B_{ij}(X)=-\frac{w_{ij}\delta_{ij}}{\max(d_{ij},\varepsilon)},\qquad i\ne j,
+```
+
+where $\varepsilon$ is the distance floor; each diagonal is minus its row sum. Centering removes the translation ambiguity; $V^\dagger$ is the pseudoinverse. The classical exact majorization construction gives nonincreasing stress, but numerical tolerances and distance regularization must still be checked. The objective is nonconvex; this is not a global-minimum guarantee.
 
 The initialization study uses four seeds and compares centered, scale-normalized layouts after a proper rotation. Reflection is deliberately excluded by the implementation. Consequently, mirror-equivalent drawings may still have a large reported RMS difference.
 
@@ -85,7 +91,7 @@ The initialization study uses four seeds and compares centered, scale-normalized
 
 Layout animation can resample a recorded path approximately uniformly in cumulative vertex motion. This spreads rapid early changes over more viewing time while preserving the sampled endpoints; interpolation does not add numerical optimization steps.
 
-The audio branch computes windowed Fourier magnitudes and band/envelope features. Per-frame thresholding plus top-k selection produces a sparse time-frequency matrix. Graph-art rendering uses those features to modulate exposure, flashes, and halos. It does not change A, force parameters, or phase coupling. [Visual expression](visual_expression.md) records each variant and its limits.
+The audio branch computes windowed Fourier magnitudes and band/envelope features. Per-frame thresholding plus top-k selection produces a sparse time-frequency matrix. Graph-art rendering uses those features to modulate exposure, flashes, and halos. It does not change $A$, force parameters, or phase coupling. [Visual expression](visual_expression.md) records each variant and its limits.
 
 ## Tuning the Drawing
 
@@ -133,13 +139,13 @@ GraphData is shared; geometric and phase arrays are distinct. Rendering consumes
 
 ## Computational Cost and Hardware
 
-For n vertices, m edges, r iterations, and f stored frames:
+For $n$ vertices, $m$ edges, $r$ iterations, and $f$ stored frames:
 
-- Matrix storage and cleaning cost O(n^2); the dense spectral solve costs O(n^3).
-- One force update costs O(n^2+m); storing trajectories costs O(fn). Python pair loops limit scaling.
-- One dense phase update costs O(n^2), even when many A entries are zero.
-- Floyd-Warshall shortest paths and the stress pseudoinverse each cost O(n^3); a planar majorization update uses O(n^2) work and memory.
-- STFT work is approximately O(N_frames * window_size * log(window_size)). The current per-column sparse selector sorts candidates; worst case O(N_frames * N_bins * log(N_bins)).
+- Matrix storage and cleaning cost $O(n^2)$; the dense spectral solve costs $O(n^3)$.
+- One force update costs $O(n^2+m)$; storing trajectories costs $O(fn)$. Python pair loops limit scaling.
+- One dense phase update costs $O(n^2)$, even when many $A$ entries are zero.
+- Floyd-Warshall shortest paths and the stress pseudoinverse each cost $O(n^3)$; a planar majorization update uses $O(n^2)$ work and memory.
+- STFT work is approximately $O(N_{\mathrm{frames}}W\log W)$ for window size $W$. The current per-column sparse selector sorts candidates; worst case $O(N_{\mathrm{frames}}N_{\mathrm{bins}}\log N_{\mathrm{bins}})$.
 - Long-exposure output can grow with sampled edges and vertices across frames. Lite presets reduce display sampling and SVG complexity, not the underlying graph size.
 
 These are implementation-level operation counts, not measured speedups. NumPy delegates dense linear algebra to CPU libraries, while the force loop and SVG construction run on the CPU. There is no GPU implementation or CPU-versus-GPU benchmark. A sparse phase kernel or accelerated repulsion would be a future change requiring fresh verification.
