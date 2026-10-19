@@ -6,3 +6,6 @@
 *.csv text eol=lf
 *.svg text eol=lf
 *.png binary
+
+# Generated standalone player with embedded graphics and audio.
+reports/demos/synchronized.html linguist-generated=true
